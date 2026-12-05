@@ -10,7 +10,7 @@ binary runs them.
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | How many fewer bytes does one stored session cost on the heap when the object header shrinks from 96 to 64 bits (JEP 534), and is the `UseCompactObjectHeaders` flag — not something else about JDK 27 — the actual cause? | `mise run jdk27-defaults:bytes-per-session` | 104.8–104.9 bytes/session (headers off) → 80.7–80.9 bytes/session (headers on), matching within 0.2 bytes on both JDKs once the flag matches | JEP 534, Summary: "Make compact object headers the default object header layout in the HotSpot JVM. Compact object headers reduce object headers from 96 bits down to 64 bits on 64-bit architectures, thereby reducing heap size, improving deployment density, and increasing data locality." — [openjdk.org/jeps/534](https://openjdk.org/jeps/534) |
 | Which collector does the JVM choose when nobody tells it (JEP 523), on JDK 26 vs JDK 27?                                                                                                                                   | `mise run jdk27-defaults:which-collector`   | `0` (Serial) on 26.0.1 → `1` (G1) on 27, both under a single-CPU constraint; `1` on both with no constraint                                  | JEP 523, Description: "If you do not specify a garbage collector on the command line then the JVM will always select G1, regardless of the number of processors and the available physical memory." — [openjdk.org/jeps/523](https://openjdk.org/jeps/523)                                                                                             |
-| What does the Serial→G1 switch cost an idle JVM in resident memory, on JDK 27?                                                                                                                                             | `mise run jdk27-defaults:idle-footprint`    | 42.7–43.2 MB (Serial) → 43.9–44.0 MB (G1), about 0.8–1.3 MB more                                                                             | JEP 523, Goals: "the performance metrics of throughput, latency, memory footprint, and startup time should not degrade significantly" for environments that used to get Serial — [openjdk.org/jeps/523](https://openjdk.org/jeps/523)                                                                                                                  |
+| What does the Serial→G1 switch cost an idle JVM in resident memory, on JDK 27?                                                                                                                                             | `mise run jdk27-defaults:idle-footprint`    | 42.7–43.0 MB (Serial) → 43.8–44.1 MB (G1), about 0.9–1.1 MB more                                                                             | JEP 523, Goals: "the performance metrics of throughput, latency, memory footprint, and startup time should not degrade significantly" for environments that used to get Serial — [openjdk.org/jeps/523](https://openjdk.org/jeps/523)                                                                                                                  |
 
 Without mise: `cd bricks/jdk27-defaults && JAVA_HOME="$(mise where java@26.0.1)" mvn -q compile`,
 then one line per JDK, e.g. for `BytesPerSession`:
@@ -44,14 +44,14 @@ pick — and if a JNI library or agent ever chokes on the new header layout,
 ## Recorded run
 
 Apple M2 Pro, macOS 26.5.1. `openjdk 26.0.1 2026-04-21` (build 26.0.1+8-34) and `openjdk 27
-2026-09-15` (build 27+35-2325), installed via mise. 21.09.2026, five runs each; where the number
+2026-09-15` (build 27+35-2325), installed via mise. 05.12.2026, five runs each (first recorded 21.09.2026); where the number
 moved, the range is reported, not the best run — a zero would be reported as a zero, none came up.
 Block below is one full run, verbatim, via `mise run jdk27-defaults`:
 
 ```
 ================= BytesPerSession (JEP 534) =================
 java-26.0.1 compact=false  104.8 bytes-per-session
-java-26.0.1 compact=true  80.8 bytes-per-session
+java-26.0.1 compact=true  80.7 bytes-per-session
 java-27 compact=true  80.9 bytes-per-session
 java-27 compact=false  104.9 bytes-per-session
 
@@ -62,14 +62,14 @@ java-26.0.1 [G1 Young Generation, G1 Concurrent GC, G1 Old Generation]  1 g1-sel
 java-27 [G1 Young Generation, G1 Concurrent GC, G1 Old Generation]  1 g1-selected
 
 ================= IdleFootprint (Serial vs G1 on 27) =================
-Serial  42.8 MB
+Serial  43.0 MB
 G1  43.9 MB
 ```
 
 Across five runs: `BytesPerSession` — headers off 104.8–104.9, headers on 80.7–80.9, both JDKs
 within 0.2 bytes of each other once the flag matches. `WhichCollector` — deterministic, `0`/`1`
-identically on all five runs. `IdleFootprint` — Serial 42.7–43.2 MB, G1 43.9–44.0 MB, delta
-0.8–1.3 MB.
+identically on all five runs. `IdleFootprint` — Serial 42.7–43.0 MB, G1 43.8–44.1 MB, delta
+0.9–1.1 MB.
 
 ## When this demo would lie to you
 
@@ -99,7 +99,7 @@ identically on all five runs. `IdleFootprint` — Serial 42.7–43.2 MB, G1 43.9
   alongside GC bookkeeping (roughly 41 of the 43 MB), and it swings by a few hundred KB between
   runs. Forcing G1 down to one GC thread (`-XX:ActiveProcessorCount=1`) instead of the ten it
   picks by default does not move the number — the delta is not thread-count overhead. Treat the
-  range as "roughly a percent more resident memory with G1 on this machine", not a precise cost
+  range as "roughly two percent more resident memory with G1 on this machine", not a precise cost
   of the collector's own data structures.
 - **`IdleFootprint` shells out to `ps`, so it only runs on macOS or Linux.** There is no
   equivalent one-liner on Windows; the proof would need a different RSS source there.
