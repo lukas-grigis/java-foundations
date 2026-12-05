@@ -24,7 +24,7 @@ Folders are slugs, nothing is numbered.
 | Brick | Thesis | Category | Article |
 |-------|--------|----------|---------|
 | [data-modeling](bricks/data-modeling/) | Records + sealed interfaces + exhaustive switch are ONE modeling primitive, not three features | Data modeling | [Read](https://lukasgrigis.dev/blog/java-records-sealed-pattern-matching/) |
-| [jdk27-defaults](bricks/jdk27-defaults/) | JDK 27 shrinks object headers and switches small containers to G1 — same code, two JVMs, two measured defaults | JVM / GC | — |
+| [jdk27-defaults](bricks/jdk27-defaults/) | JDK 27 shrinks object headers and switches small containers to G1 — same code, two JVMs, two measured defaults | JVM / GC | [Read](https://lukasgrigis.dev/blog/jdk-27-jvm-defaults/) |
 | [structured-concurrency](bricks/structured-concurrency/) *(preview, JDK 27)* | `StructuredTaskScope` turns sibling cancellation, thread cleanup and deadlines into a guarantee instead of a discipline every caller maintains by hand | Concurrency | — |
 | [virtual-threads-pinning](bricks/virtual-threads-pinning/) | JEP 491 changed the cost of `synchronized`, not its meaning — one binary, two JVMs, 2 threads inside a critical section vs. 64 | Concurrency | — |
 | [memory-model](bricks/memory-model/) | `synchronized`, `volatile` and `final` are three different promises, not three flavors of thread safety: one against lost updates, one against stale reads, one against half-built objects | Concurrency | [Read](https://lukasgrigis.dev/blog/java-memory-model/) |
