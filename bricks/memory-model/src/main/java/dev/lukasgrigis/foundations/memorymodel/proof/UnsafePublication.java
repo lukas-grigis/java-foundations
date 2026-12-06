@@ -4,8 +4,8 @@ import dev.lukasgrigis.foundations.memorymodel.example.ImmutableSettings;
 import dev.lukasgrigis.foundations.memorymodel.example.Settings;
 
 /**
- * Question: a writer publishes settings through a plain array slot, with no lock. How often does a
- * racing reader see the field still at its default 0, with a plain field and with a final one?
+ * A writer publishes settings through a plain array slot, with no lock. Counts how often a racing
+ * reader sees the field still at its default 0, with a plain field and with a final one.
  */
 public final class UnsafePublication {
 

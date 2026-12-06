@@ -4,7 +4,7 @@ import java.lang.management.GarbageCollectorMXBean;
 import java.lang.management.ManagementFactory;
 
 /**
- * Question: which collector does the JVM choose when nobody tells it (JEP 523)?
+ * Prints the collector the JVM picks when no GC flag is set (JEP 523).
  */
 public class WhichCollector {
 

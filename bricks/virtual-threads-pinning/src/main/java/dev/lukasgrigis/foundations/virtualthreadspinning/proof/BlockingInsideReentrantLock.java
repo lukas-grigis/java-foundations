@@ -7,9 +7,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Question: the control. The same 64 threads each renew their own session, but through
- * {@link LockingSessionClient#renew()}, which blocks inside a {@code ReentrantLock}. Does the JDK make
- * a difference here?
+ * The control. The same 64 threads each renew their own session, but through
+ * {@link LockingSessionClient#renew()}, which blocks inside a {@code ReentrantLock}. Shows whether the
+ * JDK makes a difference here.
  */
 public final class BlockingInsideReentrantLock {
 

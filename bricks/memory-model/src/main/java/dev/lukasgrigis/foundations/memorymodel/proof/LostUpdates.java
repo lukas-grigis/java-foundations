@@ -8,7 +8,7 @@ import dev.lukasgrigis.foundations.memorymodel.example.VolatileHitCounter;
 import java.util.concurrent.CountDownLatch;
 
 /**
- * Question: two threads call {@code hit()} on the same counter N times each. Does it end at 2N?
+ * Two threads call {@code hit()} on the same counter N times each. Checks whether it ends at 2N.
  */
 public final class LostUpdates {
 

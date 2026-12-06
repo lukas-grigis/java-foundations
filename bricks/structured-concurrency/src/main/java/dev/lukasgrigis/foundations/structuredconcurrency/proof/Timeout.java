@@ -9,8 +9,8 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Question: a task that would run for 5 s gets a 300 ms deadline. How long does the caller wait,
- * and is the task still running 500 ms after the deadline?
+ * A task that would run for 5 s gets a 300 ms deadline. Measures how long the caller waits, and
+ * checks whether the task is still running 500 ms after the deadline.
  */
 public final class Timeout {
 

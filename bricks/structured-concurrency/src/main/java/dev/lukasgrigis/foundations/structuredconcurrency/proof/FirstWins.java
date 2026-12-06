@@ -9,8 +9,8 @@ import java.util.concurrent.StructuredTaskScope.Joiner;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Question: three mirrors race to answer the same request, and the fastest wins. How long does the
- * caller wait, and how many losers are still running 150 ms after the winner answered?
+ * Three mirrors race to answer the same request, and the fastest wins. Measures how long the caller
+ * waits, and counts the losers still running 150 ms after the winner answered.
  */
 public final class FirstWins {
 

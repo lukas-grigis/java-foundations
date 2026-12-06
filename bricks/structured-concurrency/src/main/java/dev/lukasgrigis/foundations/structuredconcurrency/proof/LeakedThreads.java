@@ -6,8 +6,8 @@ import java.util.concurrent.StructuredTaskScope;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Question: the caller gives up waiting. How many of its subtasks are still running one second
- * later?
+ * The caller gives up waiting. Counts how many of its subtasks are still running one second
+ * later.
  */
 public final class LeakedThreads {
 

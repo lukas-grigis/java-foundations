@@ -14,8 +14,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 
 /**
- * Question: the order service fails after 100 ms while the user service takes 5 s. How long does
- * the dashboard loader wait before it has the exception?
+ * The order service fails after 100 ms while the user service takes 5 s. Measures how long the
+ * dashboard loader waits before it has the exception.
  */
 public final class SiblingCancellation {
 

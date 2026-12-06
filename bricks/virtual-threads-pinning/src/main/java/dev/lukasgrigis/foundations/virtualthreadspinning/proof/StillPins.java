@@ -5,9 +5,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Question: JEP 491 keeps one case pinned on purpose, waiting for another thread's static
+ * JEP 491 keeps one case pinned on purpose, waiting for another thread's static
  * initializer. A platform thread runs a slow initializer and 64 virtual threads only wait for it.
- * Does that waiting still pin the carrier, on JDK 21 and on JDK 26?
+ * Shows whether that waiting still pins the carrier, on JDK 21 and on JDK 26.
  */
 public final class StillPins {
 
