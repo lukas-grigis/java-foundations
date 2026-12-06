@@ -7,9 +7,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Question: 64 virtual threads each renew their own session through
- * {@link SynchronizedSessionClient#renew()}, which blocks inside a synchronized method. How many of
- * them are inside that method at the same time, on JDK 21 and on JDK 26?
+ * 64 virtual threads each renew their own session through
+ * {@link SynchronizedSessionClient#renew()}, which blocks inside a synchronized method. Counts how
+ * many of them are inside that method at the same time, on JDK 21 and on JDK 26.
  */
 public final class BlockingInsideSynchronized {
 

@@ -7,8 +7,8 @@ import dev.lukasgrigis.foundations.jdk27defaults.example.SessionStore;
 import java.lang.management.ManagementFactory;
 
 /**
- * Question: how many fewer bytes does one stored session cost on the heap when the JVM's object
- * header shrinks from 96 to 64 bits (JEP 534)?
+ * Measures the heap bytes one stored session costs, with the JVM's object header at 96 bits and
+ * at 64 bits (JEP 534).
  */
 public class BytesPerSession {
 

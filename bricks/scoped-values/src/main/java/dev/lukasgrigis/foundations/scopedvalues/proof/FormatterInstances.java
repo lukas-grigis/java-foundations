@@ -12,9 +12,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Question: 10,000 tasks each format one timestamp through the thread-local formatter cache. How many
- * formatters get built on a pool of 8 platform threads, how many on virtual threads, and how many with one
- * shared {@code DateTimeFormatter}?
+ * 10,000 tasks each format one timestamp through the thread-local formatter cache. Counts how many
+ * formatters get built on a pool of 8 platform threads, on virtual threads, and with one
+ * shared {@code DateTimeFormatter}.
  */
 public final class FormatterInstances {
 

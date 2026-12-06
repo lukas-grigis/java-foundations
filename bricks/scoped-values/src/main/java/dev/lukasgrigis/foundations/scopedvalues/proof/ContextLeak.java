@@ -8,8 +8,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Question: every other request sets its tenant and forgets to clear it, and the requests in between are
- * anonymous. How many anonymous requests run as the tenant of the request before them?
+ * Every other request sets its tenant and forgets to clear it, and the requests in between are
+ * anonymous. Counts how many anonymous requests run as the tenant of the request before them.
  */
 public final class ContextLeak {
 

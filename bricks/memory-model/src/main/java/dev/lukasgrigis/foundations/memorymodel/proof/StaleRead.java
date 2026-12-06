@@ -4,8 +4,8 @@ import dev.lukasgrigis.foundations.memorymodel.example.Poller;
 import dev.lukasgrigis.foundations.memorymodel.example.VolatilePoller;
 
 /**
- * Question: a worker loops on a stop flag, and main sets the flag after 200 ms. How long until the
- * worker notices?
+ * A worker loops on a stop flag, and main sets the flag after 200 ms. Measures how long the worker
+ * takes to notice.
  */
 public final class StaleRead {
 

@@ -7,8 +7,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Question: 64 virtual threads all renew the same session, so they share one monitor. Does JEP 491
- * let more than one of them inside at a time?
+ * 64 virtual threads all renew the same session, so they share one monitor. Shows whether JEP 491
+ * lets more than one of them inside at a time.
  */
 public final class SharedLock {
 

@@ -6,8 +6,8 @@ import java.lang.management.ManagementFactory;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Question: does an idle JVM cost more resident memory under G1 (the new everywhere-default,
- * JEP 523) than under Serial (the collector it replaced in a constrained container)?
+ * Measures the resident memory of an idle JVM under G1, the default everywhere since JEP 523,
+ * and under Serial, the collector G1 replaced in small containers.
  */
 public class IdleFootprint {
 

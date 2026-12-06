@@ -4,8 +4,8 @@ import dev.lukasgrigis.foundations.scopedvalues.example.ScopedTenant;
 import dev.lukasgrigis.foundations.scopedvalues.example.ThreadLocalTenant;
 
 /**
- * Question: a helper deep in the call stack switches the tenant to look something up for another tenant.
- * Which tenant does its caller see once the helper has returned?
+ * A helper deep in the call stack switches the tenant to look something up for another tenant.
+ * Shows which tenant its caller sees once the helper has returned.
  */
 public final class WriteBack {
 
