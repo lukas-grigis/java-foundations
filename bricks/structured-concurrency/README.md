@@ -2,8 +2,9 @@
 
 **PREVIEW API.** `StructuredTaskScope` is a preview feature. This brick was written against
 **JEP 533 — Structured Concurrency (Seventh Preview), JDK 27** — compiled and run with
-`--release 27 --enable-preview`. Finalisation is proposed for JDK 28 (JEP 543, currently
-**Candidate** status, not yet delivered). Until then the API can change, and so can this brick.
+`--release 27 --enable-preview`. JEP 543 finalises the API in JDK 28 "without further change"
+(status **Integrated**, Release 28, as of 6 December 2026; JDK 28 is due on 9 March 2027). Until
+then it stays a preview on JDK 27, and the brick needs `--enable-preview`.
 
 A `StructuredTaskScope` turns "remember to cancel the siblings, remember to stop the loser
 threads, remember to enforce the deadline" from a discipline every caller has to maintain into
@@ -93,8 +94,8 @@ StructuredTaskScope  105 ms, 0 losers still running
   discipline gap is the actual subject of this brick, not raw speed.
 - **This is JDK 27's seventh preview, not the finished API.** The third `R_X` type parameter,
   `ExecutionException`-wrapping on every built-in joiner, and `Joiner.onTimeout()` replaced by
-  `Joiner.timeout()` all changed between JDK 26 (JEP 525) and JDK 27 (JEP 533), and can change
-  again before JEP 543 finalises the API, currently targeted at JDK 28.
+  `Joiner.timeout()` all changed between JDK 26 (JEP 525) and JDK 27 (JEP 533), and JEP 543
+  finalises the JDK 27 form unchanged in JDK 28.
 - **Single machine, single architecture.** All four proofs ran on Apple silicon; absolute
   millisecond values will differ elsewhere, and the 150/300/500/1000 ms windows chosen here may
   need widening on a slower or more loaded box for the counts to still land cleanly.
